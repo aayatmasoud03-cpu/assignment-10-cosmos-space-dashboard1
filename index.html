@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COSMOS Space App - API Documentation</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="fixed-navbar">
+    <div class="top-header">
+      <div class="brand-circle">Route</div>
+      <div class="header-actions">
+        <div class="public-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Public</span>
+        </div>
+        <div class="postman-btn">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Run in Postman</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="postman-modal" class="pm-overlay">
+  <div class="pm-card">
+    <div id="pm-close" class="pm-close-btn">✕</div>
+    <div class="pm-logo">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+    </div>
+    <div class="pm-title">Sign in to Postman</div>
+
+    <div id="pm-error" class="pm-error-box">Please enter both email and password.</div>
+
+    <div class="pm-field">
+      <div class="pm-label">Email or username</div>
+      <input type="text" id="pm-email" class="pm-input" />
+    </div>
+
+    <div class="pm-field">
+      <div class="pm-label">Password</div>
+      <input type="password" id="pm-pass" class="pm-input" />
+    </div>
+
+    <div class="pm-row">
+      <div class="pm-check-wrap">
+        <input type="checkbox" id="pm-stay" checked />
+        <span class="pm-stay-text">Stay signed in</span>
+      </div>
+      <div class="pm-forgot">Forgot password?</div>
+    </div>
+
+    <div class="pm-verify-box">
+      <div id="pm-verify-state" class="pm-state">
+        <div class="pm-dots"></div>
+        <span>Verifying...</span>
+      </div>
+      <div id="pm-success-state" class="pm-state pm-hidden">
+        <div class="pm-check-circle">✓</div>
+        <span>Success!</span>
+      </div>
+    </div>
+
+    <div id="pm-signin-btn" class="pm-submit-btn">Sign In</div>
+
+    <div class="pm-divider">or</div>
+
+    <div class="pm-social-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.02v3.14C3.05 21.2 7.24 24 12 24z"/><path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.02C.37 7.47 0 8.94 0 10.5s.37 3.03 1.02 4.32l4.01-3.14z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.24 0 3.05 2.8 1.02 6.82l4.01 3.14c.98-2.94 3.73-5.21 6.97-5.21z"/></svg>
+      <span>Sign In with Google</span>
+    </div>
+
+    <div class="pm-social-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#24292f"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.01c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>Sign In with GitHub</span>
+    </div>
+
+    <div class="pm-social-btn">
+      <span>Sign In with SSO</span>
+    </div>
+  </div>
+</div>
+
+    <div class="sub-toolbar">
+      <div class="toolbar-controls">
+        <div class="control-item custom-dropdown" id="env-dropdown">
+          <span class="label">ENVIRONMENT</span>
+          <div class="dropdown-trigger" data-value="none">
+            <span class="selected-text">No Environment</span>
+            <span class="chevron">⌄</span>
+          </div>
+          <div class="dropdown-menu">
+            <div class="dropdown-option active" data-val="none">No Environment</div>
+            <div class="dropdown-option" data-val="prod">COSMOS Production</div>
+          </div>
+        </div>
+
+        <div class="control-item custom-dropdown" id="layout-dropdown">
+          <span class="label">LAYOUT</span>
+          <div class="dropdown-trigger" data-value="single">
+            <span class="selected-text">Single Column</span>
+            <span class="chevron">⌄</span>
+          </div>
+          <div class="dropdown-menu">
+            <div class="dropdown-option active" data-val="single">Single Column</div>
+            <div class="dropdown-option" data-val="double">Double Column</div>
+          </div>
+        </div>
+
+        <div class="control-item custom-dropdown" id="lang-dropdown">
+          <span class="label">LANGUAGE</span>
+          <div class="dropdown-trigger" data-value="curl">
+            <span class="selected-text">cURL - cURL</span>
+            <span class="chevron">⌄</span>
+          </div>
+          <div class="dropdown-menu">
+            <div class="dropdown-option active" data-val="curl">cURL - cURL</div>
+            <div class="dropdown-option" data-val="js">JavaScript - Fetch</div>
+          </div>
+        </div>
+
+        <div class="icon-btn" id="settings-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+      </div>
+
+      <div id="theme-toggle" class="icon-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="fixed-sidebar">
+    <div class="collection-title">COSMOS SPACE APP</div>
+    <div class="nav-intro active" data-target="intro">Introduction</div>
+    <div id="sidebar-tree" class="tree-container"></div>
+  </div>
+
+  <div id="doc-content" class="main-doc single-col">
+    <div id="intro" class="doc-section">
+      <div class="main-title">COSMOS Space App</div>
+      <div class="desc-text">API collection for the COSMOS space app. Includes NASA APOD, Solar System OpenData Proxy, and SpaceDevs Launches.</div>
+    </div>
+    <div id="endpoints-container"></div>
+  </div>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
